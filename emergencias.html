@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Emergencias | MindCare</title>
+	<link rel="shortcut icon" href="Images/Logo Mindcare.png" type="image/x-icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<!-- PÁGINA DE EMERGENCIA: ACCESOS RÁPIDOS Y MENSAJES DE CONTENCIÓN -->
+	<main class="app-shell">
+		<!-- NAVEGACIÓN PRINCIPAL PARA VOLVER A CUALQUIER SECCIÓN -->
+		<header class="topbar">
+			<a href="index.html" class="brand" aria-label="Ir al inicio">
+				<span class="brand-icon">💙</span>
+				<span class="brand-name">MindCare</span>
+			</a>
+
+			<nav class="menu">
+				<a href="index.html">Inicio</a>
+				<a href="acerca.html">Acerca de</a>
+				<a href="servicios.html">Servicios</a>
+				<a href="rutinas.html">Rutinas</a>
+				<a href="faq.html">FAQ</a>
+				<a href="blog.html">Blog</a>
+				<a href="emergencias.html" class="active">Emergencias</a>
+			</nav>
+
+			<div class="actions">
+				<button id="darkModeBtn" class="btn btn-icon" type="button" title="Cambiar tema">🌙</button>
+				<a href="index.html" class="btn btn-light">Volver al inicio</a>
+			</div>
+		</header>
+
+		<!-- SECCIÓN PRINCIPAL CON TARJETAS DE LÍNEAS DE APOYO -->
+		<section class="content-main">
+			<div class="section-head">
+				<h1>Recursos de Emergencia</h1>
+				<p>Si estás en peligro inmediato, contacta a los servicios de emergencia de tu país</p>
+			</div>
+
+			<div class="emergency-grid">
+				<div class="emergency-card">
+					<h3>🚨 Emergencia Inmediata</h3>
+					<p>Si crees que estás en peligro inmediato o tienes pensamientos de hacerte daño:</p>
+					<p><strong>Llama a emergencias: 123</strong></p>
+					<button class="emergency-btn" onclick="showNotice('⏰ Pronto estará disponible')">Llamar Ahora</button>
+				</div>
+
+				<div class="emergency-card">
+					<h3>☎️ Línea de Crisis 24/7</h3>
+					<p>Habla con profesionales entrenados en crisis emocionales:</p>
+					<p><strong>Línea 106 Salud Mental: 106</strong></p>
+					<button class="emergency-btn" onclick="showNotice('⏰ Pronto estará disponible')">Llamar Ahora</button>
+				</div>
+
+				<div class="emergency-card">
+					<h3>💬 Chat de Apoyo</h3>
+					<p>Conversa con un consejero en línea de forma anónima y confidencial:</p>
+					<p><strong>WhatsApp Apoyo: +57 xxx-xxx-xxxx</strong></p>
+					<button class="emergency-btn" onclick="showNotice('⏰ Pronto estará disponible')">Chat Disponible</button>
+				</div>
+
+				<div class="emergency-card">
+					<h3>🤝 Línea de Prevención</h3>
+					<p>Para prevención del suicidio y apoyo emocional:</p>
+					<p><strong>Línea Amiga Bogotá: (601) 106</strong></p>
+					<button class="emergency-btn" onclick="showNotice('⏰ Pronto estará disponible')">Llamar Ahora</button>
+				</div>
+
+				<div class="emergency-card">
+					<h3>👨‍⚕️ Soporte Mental</h3>
+					<p>Línea de atención psicológica rápida:</p>
+					<p><strong>Psicólogos MindCare: +57 xxx-xxx-xxxx</strong></p>
+					<button class="emergency-btn" onclick="showNotice('⏰ Pronto estará disponible')">Contactar</button>
+				</div>
+
+				<div class="emergency-card">
+					<h3>📲 Línea Familia</h3>
+					<p>Orientación familiar y apoyo psicosocial:</p>
+					<p><strong>Línea 125: 125</strong></p>
+					<button class="emergency-btn" onclick="showNotice('⏰ Pronto estará disponible')">Llamar Ahora</button>
+				</div>
+			</div>
+
+			<div style="background: var(--primary-soft); border: 1px solid var(--primary); border-radius: 12px; padding: 24px; margin-top: 32px;">
+				<h3 style="color: var(--primary); margin-bottom: 12px;">Lo que debes saber:</h3>
+				<ul style="color: var(--text); line-height: 1.8;">
+					<li>✓ Pedir ayuda es una muestra de fortaleza, no debilidad</li>
+					<li>✓ Hay profesionales disponibles 24/7 para ayudarte</li>
+					<li>✓ Tus sentimientos y pensamientos son válidos</li>
+					<li>✓ No estás solo(a), muchas personas pasan por lo mismo</li>
+					<li>✓ Las crisis son temporales, hay salida y esperanza</li>
+					<li>✓ Hablar de lo que sientes es el primer paso</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- AVISO VISUAL PARA ACCIONES NO DISPONIBLES AÚN -->
+		<div id="notice" class="notice" role="status" aria-live="polite"></div>
+	</main>
+
+	<!-- JAVASCRIPT DE EMERGENCIAS: MODO OSCURO + FUNCIÓN DE AVISO -->
+	<script src="js/emergencias.js"></script>
+</body>
+</html>
+
+

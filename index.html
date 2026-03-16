@@ -1,0 +1,340 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare | Bienestar Mental</title>
+    <link rel="shortcut icon" href="Images/Logo Mindcare.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a href="index.html" class="brand" aria-label="Ir al inicio">
+                <span class="brand-icon">💙</span>
+                <span class="brand-name">MindCare</span>
+            </a>
+            <button id="menuToggleBtn" class="btn btn-icon menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainMenu">☰</button>
+            <nav id="mainMenu" class="menu">
+                <a href="#inicio" class="active">Inicio</a>
+                <a href="acerca.html">Acerca de</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="blog.html">Blog</a>
+                <a href="rutinas.html">Rutinas</a>
+                <a href="faq.html">FAQ</a>
+                <a href="emergencias.html">Emergencias</a>
+            </nav>
+            <div class="actions">
+                <button id="darkModeBtn" class="btn btn-icon" type="button" title="Cambiar tema">🌙</button>
+                <button id="loginBtn" class="btn btn-light" type="button">Iniciar sesión</button>
+                <button id="startBtn" class="btn btn-primary" type="button">Comenzar</button>
+            </div>
+        </header>
+
+        <section class="hero" id="inicio">
+            <div class="hero-text">
+                <h1>Tu camino hacia el <span>bienestar mental</span></h1>
+                <p>Encuentra equilibrio, paz y felicidad en tu vida diaria.</p>
+                <div class="hero-buttons">
+                    <button id="heroStartBtn" class="btn btn-primary" type="button">Comenzar</button>
+                    <button id="heroExploreBtn" class="btn btn-light" type="button">Explorar más</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-circle"></div>
+                <div class="hero-person">🧘🏻‍♀️</div>
+                <div class="hero-deco deco-1"></div>
+                <div class="hero-deco deco-2"></div>
+                <div class="hero-deco deco-3"></div>
+            </div>
+        </section>
+
+        <section class="about" id="acerca">
+            <div class="section-head">
+                <h2>Acerca de MindCare</h2>
+                <p>Estamos contigo para construir hábitos emocionales saludables.</p>
+            </div>
+            <div class="about-grid">
+                <article class="about-card">
+                    <h3>Enfoque humano</h3>
+                    <p>Diseñamos herramientas simples para acompañarte en tu día a día.</p>
+                </article>
+                <article class="about-card">
+                    <h3>Guía profesional</h3>
+                    <p>Contenido pensado con base en bienestar emocional y autocuidado.</p>
+                </article>
+                <article class="about-card">
+                    <h3>Seguimiento real</h3>
+                    <p>Registra tu estado para identificar avances y patrones personales.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="quick-cards" id="servicios">
+            <article class="quick-card" role="button" tabindex="0" data-tip="Empieza con una sesión de 5 minutos al despertar.">
+                <div class="icon">🧘</div>
+                <div><h3>Meditaciones guiadas</h3><p>Relájate y concéntrate</p></div>
+            </article>
+            <article class="quick-card" role="button" tabindex="0" data-tip="Registrar tu emoción diaria te ayuda a detectar patrones.">
+                <div class="icon">📈</div>
+                <div><h3>Seguimiento del estado de ánimo</h3><p>Conócete mejor</p></div>
+            </article>
+            <article class="quick-card quick-card-clickable" role="button" tabindex="0" data-tip="Chatea con una IA especializada en salud mental disponible 24/7." onclick="openAIChat()">
+                <div class="icon">🤖</div>
+                <div><h3>Habla con IA Experta</h3><p>Soporte inmediato</p></div>
+            </article>
+        </section>
+        <p class="service-tip" id="serviceTip">Tip: toca una tarjeta de servicio para ver una recomendación rápida.</p>
+
+        <section class="content-grid" id="recursos">
+            <article class="mood-panel">
+                <h2>¿Cómo te sientes hoy?</h2>
+                <p>Selecciona tu estado de ánimo</p>
+                <div class="mood-list" id="moodList">
+                    <button class="mood" data-mood="Feliz" type="button"><span>🙂</span>Feliz</button>
+                    <button class="mood" data-mood="Calma" type="button"><span>😊</span>Calma</button>
+                    <button class="mood" data-mood="Triste" type="button"><span>😔</span>Triste</button>
+                    <button class="mood" data-mood="Estresado" type="button"><span>😣</span>Estresado</button>
+                    <button class="mood" data-mood="Ansioso" type="button"><span>😟</span>Ansioso</button>
+                </div>
+                <p class="mood-result" id="moodResult">Estado seleccionado: <strong>Ninguno</strong></p>
+            </article>
+            <aside class="benefits-panel">
+                <h2>Beneficios</h2>
+                <ul>
+                    <li><span>✳️</span>Reduce el estrés</li>
+                    <li><span>🌙</span>Mejor descanso</li>
+                    <li><span>☀️</span>Mantente positivo</li>
+                    <li><span>🧠</span>Mejor enfoque mental</li>
+                    <li><span>💬</span>Más claridad emocional</li>
+                    <li><span>💪</span>Hábitos más constantes</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="home-extra" aria-label="Plan rápido y frase motivacional">
+            <article class="quick-plan-panel">
+                <h2>Plan rápido de 3 pasos</h2>
+                <p>Una guía simple para empezar hoy mismo en menos de 10 minutos.</p>
+                <ol class="quick-plan-list">
+                    <li>
+                        <span class="quick-step-number">1</span>
+                        <div>
+                            <h3>Elige cómo te sientes</h3>
+                            <p>Selecciona tu estado de ánimo en la sección superior para enfocar tu día.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="quick-step-number">2</span>
+                        <div>
+                            <h3>Haz un recurso de 5 minutos</h3>
+                            <p>Prueba respiración guiada o una rutina breve para bajar tensión.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="quick-step-number">3</span>
+                        <div>
+                            <h3>Revisa tu avance</h3>
+                            <p>Vuelve al final del día y compara cómo te sentías al inicio.</p>
+                        </div>
+                    </li>
+                </ol>
+            </article>
+
+            <article class="motivation-panel">
+                <h2>Frase motivacional del día</h2>
+                <blockquote id="dailyQuote" class="daily-quote">"Respira. Este momento también pasará."</blockquote>
+                <p id="dailyQuoteAuthor" class="daily-quote-author">MindCare</p>
+                <button id="newQuoteBtn" class="btn btn-light" type="button">Nueva frase</button>
+            </article>
+        </section>
+
+        <section class="tracking-section" id="seguimiento">
+            <article class="tracking-panel">
+                <div class="section-head">
+                    <h2>Registro diario</h2>
+                    <p>Guarda cómo te sientes, qué recurso usaste y una nota corta.</p>
+                </div>
+
+                <form id="dailyTrackerForm" class="tracking-form">
+                    <div class="tracking-grid">
+                        <label class="tracking-field">
+                            Nombre
+                            <input id="trackerName" type="text" placeholder="Tu nombre" required>
+                        </label>
+                        <label class="tracking-field">
+                            Correo electrónico
+                            <input id="trackerEmail" type="email" placeholder="tucorreo@ejemplo.com" required>
+                        </label>
+                        <label class="tracking-field">
+                            Fecha
+                            <input id="trackerDate" type="date" required>
+                        </label>
+                        <label class="tracking-field">
+                            Estado de ánimo
+                            <select id="trackerMood" required>
+                                <option value="">Selecciona</option>
+                                <option value="Feliz">Feliz</option>
+                                <option value="Calma">Calma</option>
+                                <option value="Triste">Triste</option>
+                                <option value="Estresado">Estresado</option>
+                                <option value="Ansioso">Ansioso</option>
+                            </select>
+                        </label>
+                        <label class="tracking-field">
+                            Recurso usado
+                            <select id="trackerResource" required>
+                                <option value="">Selecciona</option>
+                                <option value="Respiración guiada">Respiración guiada</option>
+                                <option value="Audio calma">Audio calma</option>
+                                <option value="Journaling">Journaling</option>
+                                <option value="Pausa activa">Pausa activa</option>
+                                <option value="Higiene del sueño">Higiene del sueño</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <label class="tracking-field tracking-field-full">
+                        Nota rápida (opcional)
+                        <textarea id="trackerNote" rows="2" placeholder="Ejemplo: hoy la respiración me ayudó a bajar tensión"></textarea>
+                    </label>
+
+                    <div class="tracking-actions">
+                        <button class="btn btn-primary" type="submit">Guardar registro</button>
+                        <button id="trackerTodayBtn" class="btn btn-light" type="button">Usar fecha de hoy</button>
+                    </div>
+                    <p id="trackerStatus" class="tracking-status">Aún no registraste datos hoy.</p>
+                </form>
+            </article>
+
+            <aside class="summary-panel">
+                <h2>Resumen semanal</h2>
+                <ul class="summary-list">
+                    <li><span>Días registrados</span><strong id="weeklySummaryDays">0</strong></li>
+                    <li><span>Emoción más frecuente</span><strong id="weeklySummaryMood">Sin datos</strong></li>
+                    <li><span>Recurso más usado</span><strong id="weeklySummaryResource">Sin datos</strong></li>
+                </ul>
+                <button id="exportPdfBtn" class="btn btn-primary" type="button">Exportar resumen PDF</button>
+
+                <h3>Seguimiento semanal</h3>
+                <div class="calendar-head">
+                    <strong id="weekRangeLabel">Semana actual</strong>
+                </div>
+                <div class="calendar-weekdays">
+                    <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+                <div id="emotionalCalendarGrid" class="calendar-grid"></div>
+                <div class="calendar-legend">
+                    <span><i class="legend-dot mood-calm"></i>Calma/Feliz</span>
+                    <span><i class="legend-dot mood-alert"></i>Estresado</span>
+                    <span><i class="legend-dot mood-low"></i>Triste/Ansioso</span>
+                </div>
+            </aside>
+        </section>
+
+        <footer class="footer">
+            <p>©MindCare</p>
+            <div class="links">
+                <a href="acerca.html" id="privacyLink">Privacidad</a>
+                <a href="servicios.html" id="termsLink">Términos</a>
+                <a href="servicios.html" id="contactLink">Contacto</a>
+            </div>
+            <div class="socials">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">x</a>
+                <a href="#" aria-label="Instagram">◎</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+            </div>
+        </footer>
+
+        <div id="aiChatModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>💬 Asistente IA MindCare</h2>
+                    <button class="close-btn" onclick="closeAIChat()">✕</button>
+                </div>
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="userInput" name="mindcare-chat-message" placeholder="Escribe tu pregunta o cuéntame cómo te sientes..." class="chat-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                        <button id="sendBtn" onclick="sendMessage()" class="btn btn-primary">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="apiKeyModal" class="modal">
+            <div class="modal-content api-key-modal-content">
+                <div class="modal-header">
+                    <h3>🔑 Configurar API Key</h3>
+                    <button class="close-btn" onclick="closeApiKeyModal()">✕</button>
+                </div>
+                <div class="api-key-modal-body">
+                    <p>Ingresa tu API Key de Groq para usar el asistente IA:</p>
+                    <input type="password" id="apiKeyInput" name="mindcare-groq-api-key" placeholder="gsk_..." class="chat-input api-key-input" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+                    <button onclick="saveApiKey()" class="btn btn-primary api-key-save-btn">Guardar API Key</button>
+                    <p class="api-key-helper">Obtén tu API Key en <strong>Groq Console</strong>. Si la clave no funciona, genera una nueva y vuelve a guardarla.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="authModal" class="modal" aria-hidden="true">
+            <div class="modal-content auth-modal-content">
+                <div class="modal-header">
+                    <h3>Cuenta MindCare</h3>
+                    <button id="authCloseBtn" class="close-btn" type="button" aria-label="Cerrar">✕</button>
+                </div>
+
+                <div class="auth-mode-switch" role="tablist" aria-label="Elegir modo de autenticación">
+                    <button id="authLoginTab" class="btn btn-light active" type="button">Iniciar sesión</button>
+                    <button id="authRegisterTab" class="btn btn-light" type="button">Crear cuenta</button>
+                </div>
+
+                <form id="authLoginForm" class="auth-form" autocomplete="on">
+                    <label class="tracking-field">
+                        Correo electrónico
+                        <input id="authLoginEmail" type="email" required>
+                    </label>
+                    <label class="tracking-field">
+                        Contraseña
+                        <input id="authLoginPassword" type="password" minlength="6" required>
+                    </label>
+                    <button class="btn btn-primary" type="submit">Entrar</button>
+                </form>
+
+                <form id="authRegisterForm" class="auth-form auth-hidden" autocomplete="on">
+                    <label class="tracking-field">
+                        Nombre
+                        <input id="authRegisterName" type="text" required>
+                    </label>
+                    <label class="tracking-field">
+                        Correo electrónico
+                        <input id="authRegisterEmail" type="email" required>
+                    </label>
+                    <label class="tracking-field">
+                        Contraseña
+                        <input id="authRegisterPassword" type="password" minlength="6" required>
+                    </label>
+                    <button class="btn btn-primary" type="submit">Crear cuenta</button>
+                </form>
+
+                <div id="authSessionPanel" class="auth-session auth-hidden">
+                    <p id="authSessionText" class="tracking-status">Sesión activa</p>
+                    <button id="authLogoutBtn" class="btn btn-light" type="button">Cerrar sesión</button>
+                </div>
+
+                <p id="authStatus" class="tracking-status">Usa tu cuenta para guardar registros personales.</p>
+            </div>
+        </div>
+
+        <div id="notice" class="notice" aria-live="polite"></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+

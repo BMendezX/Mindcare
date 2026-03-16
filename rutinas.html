@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Rutinas | MindCare</title>
+	<link rel="shortcut icon" href="Images/Logo Mindcare.png" type="image/x-icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<!-- PÁGINA DE RUTINAS: CHECKLIST DIARIO POR MOMENTOS DEL DÍA -->
+	<main class="app-shell">
+		<!-- BARRA SUPERIOR REUTILIZADA -->
+		<header class="topbar">
+			<a href="index.html" class="brand" aria-label="Ir al inicio">
+				<span class="brand-icon">💙</span>
+				<span class="brand-name">MindCare</span>
+			</a>
+
+			<nav class="menu">
+				<a href="index.html">Inicio</a>
+				<a href="acerca.html">Acerca de</a>
+				<a href="servicios.html">Servicios</a>
+				<a href="rutinas.html" class="active">Rutinas</a>
+				<a href="faq.html">FAQ</a>
+				<a href="blog.html">Blog</a>
+				<a href="emergencias.html">Emergencias</a>
+			</nav>
+
+			<div class="actions">
+				<button id="darkModeBtn" class="btn btn-icon" type="button" title="Cambiar tema">🌙</button>
+				<a href="index.html" class="btn btn-light">Volver al inicio</a>
+			</div>
+		</header>
+
+		<!-- TARJETAS DE HÁBITOS QUE SE PUEDEN MARCAR COMO HECHAS -->
+		<section class="content-main">
+			<div class="section-head">
+				<h1>Rutinas Diarias</h1>
+				<p>Actividades cortas para construir hábitos de bienestar</p>
+			</div>
+
+			<div class="routine-container">
+				<div class="routine-section">
+					<h3>☀️ Mañana</h3>
+					<div class="routine-list">
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Meditación matinal</div>
+							<div class="routine-duration">3-5 minutos</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Hidratación</div>
+							<div class="routine-duration">Bebe un vaso de agua</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Movimiento</div>
+							<div class="routine-duration">5 minutos de estiramiento</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Intención del día</div>
+							<div class="routine-duration">Escribe una intención positiva</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Desayuno mindful</div>
+							<div class="routine-duration">Comer sin distracciones</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="routine-section">
+					<h3>🌤️ Tarde</h3>
+					<div class="routine-list">
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Respiro consciente</div>
+							<div class="routine-duration">2 minutos entre actividades</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Pausa digital</div>
+							<div class="routine-duration">10 min sin pantalla</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Conexión social</div>
+							<div class="routine-duration">Habla con alguien importante</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Movimiento activo</div>
+							<div class="routine-duration">15-20 minutos de actividad</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Almuerzo nutritivo</div>
+							<div class="routine-duration">Enfócate en nutrición</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="routine-section">
+					<h3>🌙 Noche</h3>
+					<div class="routine-list">
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Reflexión del día</div>
+							<div class="routine-duration">5 minutos de journaling</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Gratitud</div>
+							<div class="routine-duration">Escribe 3 cosas que aprecies</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Relajación</div>
+							<div class="routine-duration">Baño o masaje relajante</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Meditación nocturna</div>
+							<div class="routine-duration">5-10 minutos de calma</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Higiene del sueño</div>
+							<div class="routine-duration">Prepara tu espacio</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="routine-section">
+					<h3>📅 Semanal</h3>
+					<div class="routine-list">
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Revisión semanal</div>
+							<div class="routine-duration">Domingo - 15 minutos</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Actividad especial</div>
+							<div class="routine-duration">Algo que disfrutes</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Conexión con amigos</div>
+							<div class="routine-duration">Plan social de calidad</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Autocuidado intensive</div>
+							<div class="routine-duration">Spa casero o hobby</div>
+						</div>
+						<div class="routine-item" role="button" tabindex="0">
+							<div class="routine-title">Planificación</div>
+							<div class="routine-duration">Prepara la semana</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div style="background: var(--primary-soft); border: 1px solid var(--primary); border-radius: 12px; padding: 20px; margin-top: 32px; text-align: center;">
+				<p style="color: var(--text); line-height: 1.6;">
+					<strong>Tip:</strong> Haz clic en cada actividad para marcarla como completada. La consistencia es clave - empieza con lo que te sea más fácil. 🌟
+				</p>
+			</div>
+		</section>
+
+		<!-- AVISOS RÁPIDOS SI SE NECESITAN EN ESTA VISTA -->
+		<div id="notice" class="notice" role="status" aria-live="polite"></div>
+	</main>
+
+	<!-- JAVASCRIPT PARA GUARDAR Y RESTAURAR PROGRESO DE RUTINAS -->
+	<script src="js/rutinas.js"></script>
+</body>
+</html>
+
+

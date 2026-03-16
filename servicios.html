@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare | Servicios</title>
+    <link rel="shortcut icon" href="Images/Logo Mindcare.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<!-- PÁGINA DE SERVICIOS: MUESTRA Y FILTRA CATEGORÍAS -->
+    <main class="app-shell">
+		<!-- HEADER COMÚN CON NAVEGACIÓN PRINCIPAL -->
+        <header class="topbar">
+            <a href="index.html" class="brand" aria-label="Ir al inicio">
+                <span class="brand-icon">💙</span>
+                <span class="brand-name">MindCare</span>
+            </a>
+
+            <nav class="menu">
+                <a href="index.html">Inicio</a>
+                <a href="acerca.html">Acerca de</a>
+                <a href="servicios.html" class="active">Servicios</a>
+                <a href="rutinas.html">Rutinas</a>
+                <a href="faq.html">FAQ</a>
+                <a href="blog.html">Blog</a>
+                <a href="emergencias.html">Emergencias</a>
+            </nav>
+
+            <div class="actions">
+                <button id="darkModeBtn" class="btn btn-icon" type="button" title="Cambiar tema">🌙</button>
+                <a href="index.html" class="btn btn-light">Volver al inicio</a>
+            </div>
+        </header>
+
+        <!-- SECCIÓN PRINCIPAL: CHIPS PARA FILTRAR Y TARJETAS DE SERVICIOS -->
+        <section class="about">
+            <div class="section-head">
+                <h2>Servicios MindCare</h2>
+                <p>Explora herramientas prácticas para cuidar tu bienestar emocional y avanzar a tu ritmo.</p>
+            </div>
+
+            <div class="service-filters" id="serviceFilters">
+                <button class="filter-chip active" type="button" data-filter="all">Todos</button>
+                <button class="filter-chip" type="button" data-filter="calma">Calma</button>
+                <button class="filter-chip" type="button" data-filter="seguimiento">Seguimiento</button>
+                <button class="filter-chip" type="button" data-filter="expertos">Expertos</button>
+            </div>
+
+            <div class="about-grid">
+                <article class="about-card service-item" data-service="calma">
+                    <h3>Meditaciones guiadas</h3>
+                    <p>Sesiones breves para bajar estrés, mejorar enfoque y respirar mejor.</p>
+                </article>
+                <article class="about-card service-item" data-service="seguimiento">
+                    <h3>Seguimiento emocional</h3>
+                    <p>Registro diario de estados para ver progreso y patrones personales.</p>
+                </article>
+                <article class="about-card service-item service-item-clickable" data-service="expertos" onclick="openAIChat()">
+                    <h3>🤖 Habla con IA Experta</h3>
+                    <p>Asistente de inteligencia artificial especializada en salud mental, disponible 24/7 para apoyarte.</p>
+                </article>
+            </div>
+            <p class="subscribe-message" id="servicesStatus">Mostrando todos los servicios.</p>
+        </section>
+
+        <!-- SECCIÓN DE GUÍAS RÁPIDAS INTEGRADA -->
+        <section class="guides-section">
+            <article class="benefits-panel">
+                <h2>Guías rápidas</h2>
+                <ul id="guideList">
+                    <li class="check-item" role="button" tabindex="0"><span>📌</span>Rutina de mañana (5 min)</li>
+                    <li class="check-item" role="button" tabindex="0"><span>📌</span>Checklist anti-estrés</li>
+                    <li class="check-item" role="button" tabindex="0"><span>📌</span>Plan semanal de autocuidado</li>
+                </ul>
+                <p class="subscribe-message" id="guideStatus">Marca una guía como completada.</p>
+            </article>
+        </section>
+
+        <!-- TARJETAS DE RECURSO: UNA POR HERRAMIENTA CON PASOS Y CONSEJOS -->
+        <section class="resource-cards-section">
+            <div class="section-head">
+                <h2>Recursos principales de bienestar</h2>
+                <p>Respiración guiada y audio calma como herramientas destacadas para aplicar hoy.</p>
+            </div>
+            <div class="resource-cards-grid">
+
+                <!-- RESPIRACIÓN GUIADA -->
+                <article class="resource-card rc-color-primary" onclick="openResourceModal('respiracion')" role="button" tabindex="0">
+                    <div class="resource-card-icon">🫁</div>
+                    <h3 class="resource-card-title">Respiración guiada 4x4</h3>
+                    <p class="resource-card-desc">Recurso principal para seguir una respiración guiada paso a paso y reducir la ansiedad en minutos.</p>
+                    <ol class="resource-steps">
+                        <li>Inhala lentamente durante <strong>4 segundos</strong></li>
+                        <li>Sostén el aire durante <strong>4 segundos</strong></li>
+                        <li>Exhala lentamente durante <strong>4 segundos</strong></li>
+                        <li>Pausa sin respirar <strong>4 segundos</strong></li>
+                    </ol>
+                    <p class="resource-tip">⭐ Recurso principal. Repite 4 ciclos durante 2 minutos para mejores resultados.</p>
+                </article>
+
+                <!-- AUDIO CALMA -->
+                <article class="resource-card rc-color-danger" onclick="openResourceModal('audio')" role="button" tabindex="0">
+                    <div class="resource-card-icon">🎧</div>
+                    <h3 class="resource-card-title">Audio calma</h3>
+                    <p class="resource-card-desc">Recurso principal para escuchar una guía sonora de relajación y acompañar la respiración guiada.</p>
+                    <ol class="resource-steps">
+                        <li>Reproduce un audio de <strong>calma o relajación</strong></li>
+                        <li>Usa <strong>auriculares</strong> para mejor concentración</li>
+                        <li>Cierra los ojos y <strong>relaja el cuerpo</strong></li>
+                        <li>Respira profundo al <strong>ritmo del audio</strong></li>
+                    </ol>
+                    <p class="resource-tip">⭐ Recurso principal. Si agregan su propio audio, se podrá reproducir desde aquí.</p>
+                </article>
+
+                <!-- JOURNALING -->
+                <article class="resource-card rc-color-warning" onclick="openResourceModal('journaling')" role="button" tabindex="0">
+                    <div class="resource-card-icon">📝</div>
+                    <h3 class="resource-card-title">Journaling</h3>
+                    <p class="resource-card-desc">Escribe tus emociones para procesarlas, ganar claridad y conocerte mejor.</p>
+                    <ol class="resource-steps">
+                        <li>Escribe <strong>3 emociones</strong> que sentiste hoy</li>
+                        <li>Identifica <strong>qué situación</strong> las activó</li>
+                        <li>Describe <strong>cómo reaccionaste</strong> ante ellas</li>
+                        <li>Anota <strong>qué harías diferente</strong> la próxima vez</li>
+                    </ol>
+                    <p class="resource-tip">💡 Hazlo a la misma hora cada día para crear hábito.</p>
+                </article>
+
+                <!-- HIGIENE DEL SUEÑO -->
+                <article class="resource-card rc-color-violet" onclick="openResourceModal('sueno')" role="button" tabindex="0">
+                    <div class="resource-card-icon">🌙</div>
+                    <h3 class="resource-card-title">Higiene del sueño</h3>
+                    <p class="resource-card-desc">Hábitos nocturnos para mejorar la calidad y profundidad de tu descanso.</p>
+                    <ol class="resource-steps">
+                        <li>Evita pantallas <strong>30 min</strong> antes de dormir</li>
+                        <li>Baja la <strong>intensidad de la luz</strong> del cuarto</li>
+                        <li>Mantén un <strong>horario fijo</strong> para acostarte</li>
+                        <li>Ventila el cuarto y reduce la <strong>temperatura</strong></li>
+                    </ol>
+                    <p class="resource-tip">💡 Un ritual nocturno consistente mejora el sueño profundo.</p>
+                </article>
+
+                <!-- PAUSA ACTIVA -->
+                <article class="resource-card rc-color-success" onclick="openResourceModal('pausa')" role="button" tabindex="0">
+                    <div class="resource-card-icon">🚶</div>
+                    <h3 class="resource-card-title">Pausa activa</h3>
+                    <p class="resource-card-desc">Microdescansos de movimiento para liberar tensión y reactivar la energía.</p>
+                    <ol class="resource-steps">
+                        <li>Levántate <strong>cada hora</strong> durante 2 minutos</li>
+                        <li>Estira <strong>cuello y hombros</strong> suavemente</li>
+                        <li>Rota <strong>muñecas y tobillos</strong> en ambas direcciones</li>
+                        <li>Camina o haz <strong>respiraciones profundas</strong></li>
+                    </ol>
+                    <p class="resource-tip">💡 Pon una alarma cada 60 minutos como recordatorio.</p>
+                </article>
+
+                <!-- DIARIO EMOCIONAL -->
+                <article class="resource-card rc-color-teal" onclick="openResourceModal('diario')" role="button" tabindex="0">
+                    <div class="resource-card-icon">📓</div>
+                    <h3 class="resource-card-title">Diario emocional</h3>
+                    <p class="resource-card-desc">Un recurso guiado para escribir lo que sientes, reconocer detonantes y observar tu progreso emocional.</p>
+                    <ol class="resource-steps">
+                        <li>Describe <strong>cómo te sientes</strong> hoy</li>
+                        <li>Identifica el <strong>momento o detonante</strong></li>
+                        <li>Escribe qué te <strong>ayudó o calmó</strong></li>
+                        <li>Cierra con una <strong>idea amable</strong> para ti</li>
+                    </ol>
+                    <p class="resource-tip">💡 Es útil para reconocer patrones y descargar tensión mental.</p>
+                </article>
+
+                <!-- ASISTENTE IA -->
+                <article class="resource-card rc-color-purple" onclick="openAIChat()" role="button" tabindex="0">
+                    <div class="resource-card-icon">🤖</div>
+                    <h3 class="resource-card-title">Asistente IA MindCare</h3>
+                    <p class="resource-card-desc">Conecta con la IA para recibir orientación inmediata, ideas de autocuidado y apoyo conversacional en tiempo real.</p>
+                    <ol class="resource-steps">
+                        <li>Escribe cómo te <strong>sientes hoy</strong></li>
+                        <li>Pide una <strong>recomendación rápida</strong></li>
+                        <li>Solicita ejercicios para <strong>calmar ansiedad o estrés</strong></li>
+                        <li>Continúa la conversación según tu <strong>necesidad emocional</strong></li>
+                    </ol>
+                    <p class="resource-tip">💡 Se conecta con el chat IA de MindCare para darte apoyo inmediato.</p>
+                </article>
+
+                <!-- RED DE APOYO -->
+                <article class="resource-card rc-color-danger" onclick="openResourceModal('apoyo')" role="button" tabindex="0">
+                    <div class="resource-card-icon">🆘</div>
+                    <h3 class="resource-card-title">Red de apoyo</h3>
+                    <p class="resource-card-desc">Una guía rápida para pedir ayuda, contactar apoyo cercano y reaccionar mejor en momentos difíciles.</p>
+                    <ol class="resource-steps">
+                        <li>Piensa en una <strong>persona de confianza</strong></li>
+                        <li>Ten listo un <strong>mensaje breve</strong> para pedir ayuda</li>
+                        <li>Busca un <strong>lugar seguro</strong> y acompañado</li>
+                        <li>Consulta la sección de <strong>emergencias</strong> si la necesitas</li>
+                    </ol>
+                    <p class="resource-tip">💡 Pedir apoyo a tiempo puede marcar una gran diferencia.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- BOTÓN DE CONTINUACIÓN -->
+        <section class="subscribe">
+            <h3>¿Deseas iniciar ahora?</h3>
+            <button class="btn btn-primary" type="button" onclick="location.href='rutinas.html'">Ver rutinas</button>
+        </section>
+
+        <!-- MODAL DE RECURSO: CONTENIDO ESPECÍFICO POR HERRAMIENTA -->
+        <div id="resourceModal" class="modal" onclick="closeResourceModal(event)">
+            <div class="modal-content resource-modal-content">
+                <div class="modal-header resource-modal-header" id="resourceModalHeader">
+                    <h2 id="resourceModalTitle">Recurso</h2>
+                    <button class="close-btn" onclick="closeResourceModal()" type="button">✕</button>
+                </div>
+                <div class="resource-modal-body" id="resourceModalBody"></div>
+            </div>
+        </div>
+
+        <!-- MODAL DE CHAT CON IA -->
+        <div id="aiChatModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>💬 Asistente IA MindCare</h2>
+                    <button class="close-btn" onclick="closeAIChat()">✕</button>
+                </div>
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" id="userInput" name="mindcare-chat-message" placeholder="Escribe tu pregunta o cuéntame cómo te sientes..." class="chat-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                        <button id="sendBtn" class="btn btn-success" type="button" onclick="sendMessage()">Enviar</button>
+                    </div>
+                    <p id="apiKeyNotice" class="api-notice api-notice-hidden">
+                        ⚠️ Necesitas configurar tu API Key de Groq. 
+                        <a href="" onclick="showApiKeyInput(); return false;">Configurar ahora</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL PARA CONFIGURAR API KEY -->
+        <div id="apiKeyModal" class="modal">
+            <div class="modal-content api-key-modal-content">
+                <div class="modal-header">
+                    <h3>Configurar API Key de Gemini</h3>
+                    <button class="close-btn" onclick="closeApiKeyModal()">✕</button>
+                </div>
+                <div class="api-key-modal-body api-key-modal-body-center">
+                    <p class="api-key-intro">
+                        Obtén tu API Key gratis en <a href="https://aistudio.google.com" target="_blank" class="api-key-link">Google AI Studio</a>
+                    </p>
+                    <input type="password" id="apiKeyInput" name="mindcare-groq-api-key" placeholder="Pega tu API Key aquí..." class="api-key-plain-input" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+                    <button class="btn btn-primary api-key-save-btn" onclick="saveApiKey()">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIE DE NAVEGACIÓN BÁSICA -->
+        <footer class="footer">
+            <p>©MindCare</p>
+            <div class="links">
+                <a href="acerca.html">Privacidad</a>
+                <a href="servicios.html">Contacto</a>
+                <a href="index.html">Inicio</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- JAVASCRIPT DEL FILTRO DE SERVICIOS + PERSISTENCIA DEL FILTRO + GUÍAS + CHAT IA -->
+    <script src="js/servicios.js"></script>
+    <script src="js/recursos.js"></script>
+    <script src="js/servicios-modal.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
+
+

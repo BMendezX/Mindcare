@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FAQ | MindCare</title>
+	<link rel="shortcut icon" href="Images/Logo Mindcare.png" type="image/x-icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<!-- PÁGINA DE PREGUNTAS FRECUENTES CON ACORDEÓN -->
+	<main class="app-shell">
+		<!-- ENCABEZADO COMÚN PARA MANTENER LA NAVEGACIÓN IGUAL EN TODO EL SITIO -->
+		<header class="topbar">
+			<a href="index.html" class="brand" aria-label="Ir al inicio">
+				<span class="brand-icon">💙</span>
+				<span class="brand-name">MindCare</span>
+			</a>
+
+			<nav class="menu">
+				<a href="index.html">Inicio</a>
+				<a href="acerca.html">Acerca de</a>
+				<a href="servicios.html">Servicios</a>
+				<a href="rutinas.html">Rutinas</a>
+				<a href="faq.html" class="active">FAQ</a>
+				<a href="blog.html">Blog</a>
+				<a href="emergencias.html">Emergencias</a>
+			</nav>
+
+			<div class="actions">
+				<button id="darkModeBtn" class="btn btn-icon" type="button" title="Cambiar tema">🌙</button>
+				<a href="index.html" class="btn btn-light">Volver al inicio</a>
+			</div>
+		</header>
+
+		<!-- LISTA DE PREGUNTAS: SE ABRE/CIERRA CADA RESPUESTA DESDE JAVASCRIPT -->
+		<section class="content-main">
+			<div class="section-head">
+				<h1>Preguntas Frecuentes</h1>
+				<p>Encuentra respuestas rápidas sobre el uso de MindCare, tu cuenta y recursos de apoyo.</p>
+			</div>
+
+			<div class="faq-list">
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Qué es MindCare?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>MindCare es una plataforma de bienestar mental que te ayuda a construir hábitos emocionales saludables con recursos prácticos como respiración guiada, registro diario y contenido educativo.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Es gratuito usar MindCare?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Sí. Puedes usar sus funciones principales de forma gratuita dentro del proyecto, como registro emocional, recursos y navegación por contenidos.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Cómo registro mi estado de ánimo?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Ve a la sección de Registro diario, inicia sesión con tu cuenta y completa fecha, estado de ánimo y recurso usado. Al guardar, se almacena tu registro para revisar patrones.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Cuánto tiempo toman las meditaciones?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Depende del recurso. La respiración guiada 4x4 está pensada para sesiones cortas de 2 a 5 minutos, ideales para usar en pausas durante el día.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Puedo hablar con un profesional?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>MindCare no reemplaza atención psicológica profesional. Si necesitas apoyo clínico, te recomendamos acudir a un especialista o usar la sección de Emergencias cuando sea necesario.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Mis datos están seguros?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Los registros se guardan en la base de datos configurada para el proyecto. Te sugerimos usar contraseñas seguras y evitar compartir datos personales sensibles en espacios públicos.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Cómo cambio mi contraseña?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Actualmente no hay módulo de recuperación automática de contraseña. Si estás en desarrollo, puedes actualizarla directamente en tu base de datos para pruebas.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Qué hago si tengo una emergencia?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Si estás en riesgo o sientes que puedes hacerte daño, busca ayuda inmediata y contacta líneas de emergencia de tu país. También puedes ir directamente al apartado de Emergencias de MindCare.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Cómo cancelo mi suscripción?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Este proyecto no maneja suscripciones de pago. Si estás probando funcionalidades, puedes usarlo libremente en su estado actual.</p>
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<div class="faq-header" role="button" tabindex="0" aria-expanded="false">
+						<h3>¿Cómo hablo con la IA de MindCare?</h3>
+						<span class="faq-toggle">▼</span>
+					</div>
+					<div class="faq-content">
+						<p>Desde Inicio o Servicios abre “Asistente IA MindCare”, escribe tu consulta y continúa la conversación. Si detecta crisis, el sistema prioriza recursos de emergencia.</p>
+					</div>
+				</div>
+			</div>
+
+		</section>
+
+		<!-- ESPACIO RESERVADO PARA MENSAJES RÁPIDOS -->
+		<div id="notice" class="notice" role="status" aria-live="polite"></div>
+	</main>
+
+	<!-- JAVASCRIPT DEL ACORDEÓN DE PREGUNTAS FRECUENTES -->
+	<script src="js/faq.js"></script>
+</body>
+</html>
+
+

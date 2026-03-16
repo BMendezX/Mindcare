@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare | Acerca de</title>
+    <link rel="shortcut icon" href="Images/Logo Mindcare.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<!-- PÁGINA "ACERCA DE": MISMA BASE VISUAL, CONTENIDO ENFOCADO EN MISIÓN/VISIÓN -->
+    <main class="app-shell">
+		<!-- ENCABEZADO CON NAVEGACIÓN GLOBAL -->
+        <header class="topbar">
+            <a href="index.html" class="brand" aria-label="Ir al inicio">
+                <span class="brand-icon">💙</span>
+                <span class="brand-name">MindCare</span>
+            </a>
+
+            <nav class="menu">
+                <a href="index.html">Inicio</a>
+                <a href="acerca.html" class="active">Acerca de</a>
+                <a href="servicios.html">Servicios</a>
+                <a href="rutinas.html">Rutinas</a>
+                <a href="faq.html">FAQ</a>
+                <a href="blog.html">Blog</a>
+                <a href="emergencias.html">Emergencias</a>
+            </nav>
+
+            <div class="actions">
+                <button id="darkModeBtn" class="btn btn-icon" type="button" title="Cambiar tema">🌙</button>
+                <a href="index.html" class="btn btn-light">Volver al inicio</a>
+            </div>
+        </header>
+
+        <!-- AQUÍ CONTAMOS QUIÉNES SOMOS Y CÓMO TRABAJAMOS -->
+        <section class="about" id="acerca">
+            <div class="section-head">
+                <h2>Acerca de MindCare</h2>
+                <p>MindCare nace como una propuesta cercana y realista para acompañar a las personas en su bienestar mental, con recursos simples que puedan usarse en el día a día sin complicaciones.</p>
+            </div>
+            <div class="about-grid">
+                <article class="about-card">
+                    <h3>Propósito del proyecto</h3>
+                    <p>Este proyecto fue realizado por Billy Méndez e Isaí Peña como proyecto integrador, y surge de una idea clara: usar la tecnología para crear un espacio que no solo se vea bien, sino que realmente ayude a las personas a entender cómo se sienten y a tomar acciones concretas para cuidarse.</p>
+                </article>
+                <article class="about-card">
+                    <h3>Qué ofrece MindCare</h3>
+                    <p>MindCare integra seguimiento emocional, recursos prácticos, rutinas guiadas, contenido del blog y acompañamiento con IA. Todo está pensado para que cualquier persona pueda empezar desde pasos pequeños, construir constancia y notar avances reales en su bienestar.</p>
+                </article>
+                <article class="about-card">
+                    <h3>Enfoque y aprendizaje</h3>
+                    <p>Más que una entrega académica, este desarrollo representa un proceso completo de investigación, diseño y mejora continua. Billy Méndez e Isaí Peña buscaron crear una plataforma con identidad propia, funcional y humana, demostrando que un proyecto integrador también puede convertirse en una herramienta útil para la vida diaria.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CIERRE CORTO CON BOTÓN PARA VOLVER AL INICIO -->
+        <section class="subscribe">
+            <h3>¿Quieres seguir explorando?</h3>
+            <p class="subscribe-message" style="min-height:auto">Gracias por visitar MindCare. Este proyecto integrador, construido por Billy Méndez e Isaí Peña, refleja dedicación, aprendizaje y una apuesta por crear una experiencia digital que acompañe de verdad a quien la necesite.</p>
+            <button class="btn btn-primary" type="button" onclick="location.href='index.html'">Ir al inicio</button>
+        </section>
+
+        <!-- PIE SIMPLE PARA NO RECARGAR ESTA PÁGINA -->
+        <footer class="footer">
+            <p>©MindCare</p>
+            <div class="links">
+                <a href="servicios.html">Términos</a>
+                <a href="servicios.html">Contacto</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- CARGA DEL CLIENTE LOCAL (ALMACENAMIENTO EN LOCALSTORAGE) -->
+    <script src="js/api.js"></script>
+
+	<script>
+        // ACÁ SOLO MANEJAMOS MODO OSCURO PARA ESTA VISTA
+		const DARK_MODE_KEY = 'mindcare_dark_mode';
+		
+		const initDarkMode = () => {
+		    const isDarkMode = localStorage.getItem(DARK_MODE_KEY) === 'true';
+		    if (isDarkMode) {
+		        document.body.classList.add('dark-mode');
+		        const darkModeBtn = document.getElementById('darkModeBtn');
+		        if (darkModeBtn) {
+		            darkModeBtn.textContent = '☀️';
+		        }
+		    }
+		};
+		
+		const darkModeBtn = document.getElementById('darkModeBtn');
+		if (darkModeBtn) {
+		    darkModeBtn.addEventListener('click', () => {
+		        document.body.classList.toggle('dark-mode');
+		        const isDarkMode = document.body.classList.contains('dark-mode');
+		        localStorage.setItem(DARK_MODE_KEY, isDarkMode);
+		        darkModeBtn.textContent = isDarkMode ? '☀️' : '🌙';
+		    });
+		}
+		
+		initDarkMode();
+	</script>
+</body>
+</html>
+
+
